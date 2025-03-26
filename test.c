@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
 
 union test
 {
@@ -12,5 +14,8 @@ struct Header{
 };
 
 int main(){
-    printf("%d\n", sizeof(struct Header));
+    long curr = (long)sbrk(0);
+    long t = (long)sbrk(4000);
+    printf("%d", t - curr);
+
 }
